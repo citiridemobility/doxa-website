@@ -880,6 +880,30 @@ input {
   margin-top: 18px;
 }
 
+.download-qr-frame {
+  display: grid;
+  place-items: center;
+  margin: 4px 0 16px;
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 45%),
+    color-mix(in srgb, var(--bg-primary) 78%, var(--bg-secondary));
+}
+
+.download-qr-image {
+  width: min(240px, 70vw);
+  height: auto;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.download-direct-link {
+  width: 100%;
+  text-align: center;
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;

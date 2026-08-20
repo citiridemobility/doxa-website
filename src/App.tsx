@@ -213,24 +213,46 @@ function SupportModal({ open, onClose }: { open: boolean; onClose: () => void })
   );
 }
 
-function ComingSoonModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+function isDesktopDownloadClient() {
+  if (typeof window === 'undefined') return true;
+
+  const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
+  const narrowViewport = window.matchMedia('(max-width: 900px)').matches;
+  const mobileUa = /Android|iPhone|iPad|iPod|Mobile|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
+  return !(mobileUa || (coarsePointer && narrowViewport));
+}
+
+function getAndroidQrImageUrl(downloadUrl: string) {
+  return `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=12&data=${encodeURIComponent(downloadUrl)}`;
+}
+
+function DownloadAndroidModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   return (
     <ModalShell
       open={open}
       onClose={onClose}
-      titleId="coming-soon-modal-title"
-      title="Coming soon"
-      closeLabel="Close coming soon dialog"
+      titleId="download-android-modal-title"
+      title="Get for Android"
+      closeLabel="Close Android download dialog"
     >
       <p className="modal-lead">
-        Android downloads aren’t available yet. We’ll announce the release on Telegram and X.
+        Scan this QR code with your phone camera to download Doxa Wallet on your Android device.
       </p>
 
-      <div className="coming-soon-actions">
-        <button type="button" className="btn btn-accent" onClick={onClose}>
-          Got it
-        </button>
+      <div className="download-qr-frame">
+        <img
+          className="download-qr-image"
+          src={getAndroidQrImageUrl(LINKS.androidApk)}
+          alt="QR code to download Doxa Wallet for Android"
+          width={240}
+          height={240}
+        />
       </div>
+
+      <a className="btn btn-ghost download-direct-link" href={LINKS.androidApk} target="_blank" rel="noreferrer">
+        Open download link instead
+      </a>
     </ModalShell>
   );
 }
@@ -242,10 +264,19 @@ export default function App() {
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   });
   const [supportOpen, setSupportOpen] = useState(false);
-  const [comingSoonOpen, setComingSoonOpen] = useState(false);
+  const [downloadOpen, setDownloadOpen] = useState(false);
 
   const colors = getPalette(theme);
   const year = new Date().getFullYear();
+
+  const handleAndroidDownload = () => {
+    if (isDesktopDownloadClient()) {
+      setDownloadOpen(true);
+      return;
+    }
+
+    window.location.assign(LINKS.androidApk);
+  };
 
   useEffect(() => {
     localStorage.setItem('doxa-website-theme', theme);
@@ -318,7 +349,7 @@ export default function App() {
           >
             {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
           </button>
-          <button type="button" className="btn btn-accent" onClick={() => setComingSoonOpen(true)}>
+          <button type="button" className="btn btn-accent" onClick={handleAndroidDownload}>
             Get the app
           </button>
         </div>
@@ -333,7 +364,7 @@ export default function App() {
               A non-custodial cryptocurrency wallet built for everyday use. Here, you hold the keys.
             </p>
             <div className="hero-cta">
-              <button type="button" className="btn btn-accent btn-lg" onClick={() => setComingSoonOpen(true)}>
+              <button type="button" className="btn btn-accent btn-lg" onClick={handleAndroidDownload}>
                 Download for Android
               </button>
               <a className="btn btn-ghost btn-lg" href="#features">
@@ -440,12 +471,12 @@ export default function App() {
           <div className="download-panel reveal">
             <h2>Get Doxa Wallet</h2>
             <p>
-              Download the Android release from our official channels. Always verify you are installing from
+              Download the Android release from our official website. Always verify you are installing from
               Doxa and never share your recovery phrase with anyone.
             </p>
             <div className="download-actions">
-              <button type="button" className="btn btn-accent btn-lg" onClick={() => setComingSoonOpen(true)}>
-                Get on Uptodown
+              <button type="button" className="btn btn-accent btn-lg" onClick={handleAndroidDownload}>
+                Get for Android
               </button>
               <button type="button" className="btn btn-ghost btn-lg" onClick={() => setSupportOpen(true)}>
                 Contact support
@@ -493,7 +524,7 @@ export default function App() {
       </footer>
 
       <SupportModal open={supportOpen} onClose={() => setSupportOpen(false)} />
-      <ComingSoonModal open={comingSoonOpen} onClose={() => setComingSoonOpen(false)} />
+      <DownloadAndroidModal open={downloadOpen} onClose={() => setDownloadOpen(false)} />
     </div>
   );
 }
