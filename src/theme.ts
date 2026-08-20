@@ -57,6 +57,5 @@ export const LINKS = {
   supportEmail: 'support@doxawallet.com',
   privacy: 'https://doxa-backend.up.railway.app/legal/privacy-policy.html',
   terms: 'https://doxa-backend.up.railway.app/legal/terms-of-service.html',
-  androidApk:
-    'https://expo.dev/artifacts/eas/KBTpEz0-_fSQ2a2ecFdpPkkeEkGyupdBvAygwRwi9QI.apk',
+  androidApk: 'https://doxa-backend.up.railway.app/download/android',
 };

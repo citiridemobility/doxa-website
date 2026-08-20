@@ -237,7 +237,8 @@ function DownloadAndroidModal({ open, onClose }: { open: boolean; onClose: () =>
       closeLabel="Close Android download dialog"
     >
       <p className="modal-lead">
-        Scan this QR code with your phone camera to download Doxa Wallet on your Android device.
+        Scan this QR code with your phone camera to download Doxa Wallet. The install is counted only after the APK
+        finishes downloading.
       </p>
 
       <div className="download-qr-frame">
