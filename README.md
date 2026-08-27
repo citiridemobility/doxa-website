@@ -23,4 +23,4 @@ npm run preview
 - Sora ExtraBold for titles, Sora Bold for subtitles and buttons
 - Privacy / Terms point to the live backend legal pages
 - Update `LINKS.twitter` in `src/theme.ts` if the official X handle differs
-- Update `LINKS.uptodown` once the public Uptodown app URL is live
+- Android download CTAs use `LINKS.androidApk` → https://doxa-wallet.en.uptodown.com/android

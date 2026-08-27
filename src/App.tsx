@@ -237,8 +237,8 @@ function DownloadAndroidModal({ open, onClose }: { open: boolean; onClose: () =>
       closeLabel="Close Android download dialog"
     >
       <p className="modal-lead">
-        Scan this QR code with your phone camera to download Doxa Wallet. The install is counted only after the APK
-        finishes downloading.
+        Scan this QR code with your phone camera to open the official Doxa Wallet page on Uptodown and download the
+        Android APK.
       </p>
 
       <div className="download-qr-frame">
@@ -472,7 +472,7 @@ export default function App() {
           <div className="download-panel reveal">
             <h2>Get Doxa Wallet</h2>
             <p>
-              Download the Android release from our official website. Always verify you are installing from
+              Download the Android release from our official Uptodown page. Always verify you are installing from
               Doxa and never share your recovery phrase with anyone.
             </p>
             <div className="download-actions">
