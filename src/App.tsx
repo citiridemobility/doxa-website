@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState, type MouseEvent, type ReactNode } from 'react';
 import { getPalette, LINKS, type ThemeMode } from './theme';
 
 const FEATURES = [
@@ -237,22 +237,21 @@ function DownloadAndroidModal({ open, onClose }: { open: boolean; onClose: () =>
       closeLabel="Close Android download dialog"
     >
       <p className="modal-lead">
-        Scan this QR code with your phone camera to open the official Doxa Wallet page on Uptodown and download the
-        Android APK.
+        Scan this QR code with your phone camera to open Doxa Wallet on Google Play.
       </p>
 
       <div className="download-qr-frame">
         <img
           className="download-qr-image"
-          src={getAndroidQrImageUrl(LINKS.androidApk)}
-          alt="QR code to download Doxa Wallet for Android"
+          src={getAndroidQrImageUrl(LINKS.playStore)}
+          alt="QR code to get Doxa Wallet on Google Play"
           width={240}
           height={240}
         />
       </div>
 
-      <a className="btn btn-ghost download-direct-link" href={LINKS.androidApk} target="_blank" rel="noreferrer">
-        Open download link instead
+      <a className="btn btn-ghost download-direct-link" href={LINKS.playStore} target="_blank" rel="noreferrer">
+        Open Play Store instead
       </a>
     </ModalShell>
   );
@@ -270,13 +269,10 @@ export default function App() {
   const colors = getPalette(theme);
   const year = new Date().getFullYear();
 
-  const handleAndroidDownload = () => {
-    if (isDesktopDownloadClient()) {
-      setDownloadOpen(true);
-      return;
-    }
-
-    window.location.assign(LINKS.androidApk);
+  const handleAndroidDownload = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (!isDesktopDownloadClient()) return;
+    event.preventDefault();
+    setDownloadOpen(true);
   };
 
   useEffect(() => {
@@ -350,9 +346,15 @@ export default function App() {
           >
             {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
           </button>
-          <button type="button" className="btn btn-accent" onClick={handleAndroidDownload}>
+          <a
+            className="btn btn-accent"
+            href={LINKS.playStore}
+            target="_blank"
+            rel="noreferrer"
+            onClick={handleAndroidDownload}
+          >
             Get the app
-          </button>
+          </a>
         </div>
       </header>
 
@@ -365,9 +367,15 @@ export default function App() {
               A non-custodial cryptocurrency wallet built for everyday use. Here, you hold the keys.
             </p>
             <div className="hero-cta">
-              <button type="button" className="btn btn-accent btn-lg" onClick={handleAndroidDownload}>
+              <a
+                className="btn btn-accent btn-lg"
+                href={LINKS.playStore}
+                target="_blank"
+                rel="noreferrer"
+                onClick={handleAndroidDownload}
+              >
                 Download for Android
-              </button>
+              </a>
               <a className="btn btn-ghost btn-lg" href="#features">
                 Explore features
               </a>
@@ -472,13 +480,19 @@ export default function App() {
           <div className="download-panel reveal">
             <h2>Get Doxa Wallet</h2>
             <p>
-              Download the Android release from our official Uptodown page. Always verify you are installing from
+              Download the Android app from Google Play. Always verify you are installing from
               Doxa and never share your recovery phrase with anyone.
             </p>
             <div className="download-actions">
-              <button type="button" className="btn btn-accent btn-lg" onClick={handleAndroidDownload}>
-                Get for Android
-              </button>
+              <a
+                className="btn btn-accent btn-lg"
+                href={LINKS.playStore}
+                target="_blank"
+                rel="noreferrer"
+                onClick={handleAndroidDownload}
+              >
+                Get it on Google Play
+              </a>
               <button type="button" className="btn btn-ghost btn-lg" onClick={() => setSupportOpen(true)}>
                 Contact support
               </button>
