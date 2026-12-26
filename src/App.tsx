@@ -1,6 +1,52 @@
 import { useEffect, useState, type MouseEvent, type ReactNode } from 'react';
 import { getPalette, LINKS, type ThemeMode } from './theme';
 
+type ReferralLeader = { wallet_address: string; points: number; qualified_referrals: number };
+const REFERRAL_API = (import.meta.env.VITE_DOXA_REFERRAL_API_URL || 'https://doxa-backend.up.railway.app/referrals').replace(/\/$/, '');
+
+function ReferralLeaderboard() {
+  const [leaders, setLeaders] = useState<ReferralLeader[]>([]);
+  const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading');
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`${REFERRAL_API}/leaderboard`, { signal: controller.signal })
+      .then(async (response) => {
+        if (!response.ok) throw new Error('Leaderboard unavailable');
+        const payload = await response.json();
+        if (!Array.isArray(payload.data)) throw new Error('Invalid leaderboard');
+        setLeaders(payload.data);
+        setState('ready');
+      })
+      .catch(() => { if (!controller.signal.aborted) setState('error'); });
+    return () => controller.abort();
+  }, []);
+
+  return (
+    <section id="referrals" className="section referral-section">
+      <div className="section-head">
+        <p className="brand-kicker">Doxa referrals</p>
+        <h2>Invite friends. Earn Doxa points.</h2>
+        <p>Track the wallets leading the referral campaign. Points appear after a qualifying deposit is verified.</p>
+      </div>
+      <div className="referral-board">
+        <div className="referral-board-heading"><span>Rank</span><span>Wallet</span><span>Referrals</span><span>Points</span></div>
+        {state === 'loading' ? <p className="referral-board-message">Loading leaderboard…</p> : null}
+        {state === 'error' ? <p className="referral-board-message">Leaderboard is temporarily unavailable.</p> : null}
+        {state === 'ready' && leaders.length === 0 ? <p className="referral-board-message">No verified referrals yet.</p> : null}
+        {state === 'ready' ? leaders.map((leader, index) => (
+          <div className="referral-board-row" key={leader.wallet_address}>
+            <span>#{index + 1}</span>
+            <span title={leader.wallet_address}>{leader.wallet_address.slice(0, 6)}…{leader.wallet_address.slice(-4)}</span>
+            <span>{leader.qualified_referrals}</span>
+            <strong>{leader.points}</strong>
+          </div>
+        )) : null}
+      </div>
+    </section>
+  );
+}
+
 const FEATURES = [
   {
     title: 'Send & receive',
@@ -334,6 +380,7 @@ export default function App() {
         <nav className="nav-links" aria-label="Primary">
           <a href="#features">Features</a>
           <a href="#how">How it works</a>
+          <a href="#referrals">Referrals</a>
           <a href="#security">Security</a>
         </nav>
 
@@ -457,6 +504,8 @@ export default function App() {
             ))}
           </div>
         </section>
+
+        <ReferralLeaderboard />
 
         <section id="security" className="section security-section">
           <div className="security-panel reveal">
